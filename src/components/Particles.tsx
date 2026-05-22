@@ -3,6 +3,7 @@
 import React, { useRef, useEffect, useState } from "react";
 import { useMousePosition } from "@/utils/mouse";
 import { cn } from "@/lib/utils";
+import { usePathname } from "next/navigation";
 
 interface ParticlesProps {
   className?: string;
@@ -12,6 +13,19 @@ interface ParticlesProps {
   refresh?: boolean;
 }
 
+type Circle = {
+  x: number;
+  y: number;
+  translateX: number;
+  translateY: number;
+  size: number;
+  alpha: number;
+  targetAlpha: number;
+  dx: number;
+  dy: number;
+  magnetism: number;
+};
+
 export default function Particles({
   className = "",
   quantity = 30,
@@ -19,16 +33,20 @@ export default function Particles({
   ease = 50,
   refresh = false,
 }: ParticlesProps) {
+  const pathname = usePathname();
+  const isBlogPost = pathname.startsWith("/blogs/") && pathname !== "/blogs";
+
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const canvasContainerRef = useRef<HTMLDivElement>(null);
   const context = useRef<CanvasRenderingContext2D | null>(null);
-  const circles = useRef<any[]>([]);
+  const circles = useRef<Circle[]>([]);
   const mousePosition = useMousePosition();
   const mouse = useRef<{ x: number; y: number }>({ x: 0, y: 0 });
   const canvasSize = useRef<{ w: number; h: number }>({ w: 0, h: 0 });
   const dpr = typeof window !== "undefined" ? window.devicePixelRatio : 1;
 
   useEffect(() => {
+    if (isBlogPost) return
     if (canvasRef.current) {
       context.current = canvasRef.current.getContext("2d");
     }
@@ -39,7 +57,7 @@ export default function Particles({
     return () => {
       window.removeEventListener("resize", initCanvas);
     };
-  }, []);
+  }, [isBlogPost]);
 
   useEffect(() => {
     onMouseMove();
@@ -66,19 +84,6 @@ export default function Particles({
         mouse.current.y = y;
       }
     }
-  };
-
-  type Circle = {
-    x: number;
-    y: number;
-    translateX: number;
-    translateY: number;
-    size: number;
-    alpha: number;
-    targetAlpha: number;
-    dx: number;
-    dy: number;
-    magnetism: number;
   };
 
   const resizeCanvas = () => {
@@ -226,6 +231,8 @@ export default function Particles({
     });
     window.requestAnimationFrame(animate);
   };
+
+  if (isBlogPost) return null;
 
   return (
     <div

@@ -29,6 +29,10 @@ const config = {
   email: "natan.camargo8@gmail.com",
   site: "https://natan.is-a.dev",
 
+  // for github stars button
+  githubUsername: "naresh-khatri",
+  githubRepo: "3d-portfolio",
+
   get ogImg() {
     return this.site + "/assets/seo/og-image.png";
   },

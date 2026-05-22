@@ -1,6 +1,6 @@
 "use client";
 
-import { motion, useAnimation, useInView } from "framer-motion";
+import { motion, useAnimation, useInView } from "motion/react";
 
 import { cn } from "@/lib/utils";
 import { ReactNode, useEffect, useRef } from "react";
@@ -29,7 +29,7 @@ export const BlurIn = ({
   const combinedVariants = variant || defaultVariants;
 
   return (
-    <motion.h1
+    <motion.div
       initial="hidden"
       animate="visible"
       transition={{ duration, delay }}
@@ -40,12 +40,12 @@ export const BlurIn = ({
       )}
     >
       {children}
-    </motion.h1>
+    </motion.div>
   );
 };
 
 interface BoxRevealProps {
-  children: JSX.Element;
+  children: React.JSX.Element;
   width?: "fit-content" | "100%";
   boxColor?: string;
   duration?: number;
@@ -115,3 +115,29 @@ export const BoxReveal = ({
     </div>
   );
 };
+
+interface RevealAnimationProps {
+  children: ReactNode;
+  delay?: number;
+  duration?: number;
+  className?: string;
+}
+
+export default function RevealAnimation({
+  children,
+  delay = 0,
+  duration = 0.5,
+  className,
+}: RevealAnimationProps) {
+  return (
+    <motion.div
+      initial={{ opacity: 0, y: 20 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true }}
+      transition={{ duration, delay }}
+      className={className}
+    >
+      {children}
+    </motion.div>
+  );
+}

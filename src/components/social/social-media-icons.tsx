@@ -1,10 +1,9 @@
 "use client";
 
-import { useInView } from "framer-motion";
+import { useInView } from "motion/react";
 import React, { useRef } from "react";
 import { Button } from "../ui/button";
-import { SiGithub, SiInstagram, SiLinkedin, SiTwitter } from "react-icons/si";
-import { Linkedin } from "lucide-react";
+import { SiGithub, SiInstagram, SiLinkedin, SiX } from "react-icons/si";
 import { config } from "@/data/config";
 import Link from "next/link";
 
@@ -19,16 +18,7 @@ const BUTTONS = [
     href: config.social.linkedin,
     icon: <SiLinkedin size={"24"} color={"#fff"} />,
   },
-  // {
-  //   name: "Twitter",
-  //   href: config.social.twitter,
-  //   icon: <SiTwitter size={"24"} color={"#fff"} />,
-  // },
-  // {
-  //   name: "Instagram",
-  //   href: config.social.instagram,
-  //   icon: <SiInstagram size={"24"} color={"#fff"} />,
-  // },
+  // Twitter and Instagram not configured
 ];
 
 const SocialMediaButtons = () => {

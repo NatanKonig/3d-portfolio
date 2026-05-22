@@ -19,7 +19,11 @@ export enum SkillNames {
   DOCKER = "docker",
   NGINX = "nginx",
   AWS = "aws",
-  GITHUBACTIONS = "githubactions"
+  GITHUBACTIONS = "githubactions",
+  FASTAPI = "fastapi",
+  MONGODB = "mongodb",
+  RABBITMQ = "rabbitmq",
+  JAXRS = "jaxrs",
 }
 export type Skill = {
   id: number;
@@ -188,10 +192,130 @@ export const SKILLS: Record<SkillNames, Skill> = {
     label: "GitHub Actions",
     shortDescription: "Ferramenta de CI/CD integrada ao GitHub.",
     color: "#2088FF",
-    icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/github/github-original.svg", // ou usar ícone custom
+    icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/github/github-original.svg",
+  },
+  [SkillNames.FASTAPI]: {
+    id: 21,
+    name: "fastapi",
+    label: "FastAPI",
+    shortDescription: "Framework Python moderno e rápido para construção de APIs.",
+    color: "#009688",
+    icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/fastapi/fastapi-original.svg",
+  },
+  [SkillNames.MONGODB]: {
+    id: 22,
+    name: "mongodb",
+    label: "MongoDB",
+    shortDescription: "Banco de dados NoSQL orientado a documentos.",
+    color: "#47A248",
+    icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/mongodb/mongodb-original.svg",
+  },
+  [SkillNames.RABBITMQ]: {
+    id: 23,
+    name: "rabbitmq",
+    label: "RabbitMQ",
+    shortDescription: "Message broker para comunicação assíncrona entre serviços.",
+    color: "#FF6600",
+    icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/rabbitmq/rabbitmq-original.svg",
+  },
+  [SkillNames.JAXRS]: {
+    id: 24,
+    name: "jaxrs",
+    label: "JAX-RS",
+    shortDescription: "API Java para desenvolvimento de serviços web RESTful.",
+    color: "#007396",
+    icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/java/java-original.svg",
   },
 };
 
+export type Experience = {
+  id: number;
+  startDate: string;
+  endDate: string;
+  title: string;
+  company: string;
+  description: string[];
+  skills: SkillNames[];
+};
+
+export const EXPERIENCE: Experience[] = [
+  {
+    id: 1,
+    startDate: "Ago 2023",
+    endDate: "Presente",
+    title: "Backend Developer",
+    company: "Koper",
+    description: [
+      "Otimizei o processo de folha de pagamento em 18x com refatoração e cache estratégico.",
+      "Migrei mais de 40 microsserviços para Docker, melhorando portabilidade e deploy.",
+      "Desenvolvi APIs com FastAPI, SQLAlchemy e integrações com RabbitMQ e AWS.",
+      "Trabalhei com PostgreSQL e MongoDB em arquiteturas de alta disponibilidade.",
+    ],
+    skills: [
+      SkillNames.PYTHON,
+      SkillNames.FASTAPI,
+      SkillNames.POSTGRES,
+      SkillNames.MONGODB,
+      SkillNames.DOCKER,
+      SkillNames.AWS,
+      SkillNames.RABBITMQ,
+    ],
+  },
+  {
+    id: 2,
+    startDate: "Ago 2023",
+    endDate: "Mar 2025",
+    title: "Backend Developer",
+    company: "Eusably",
+    description: [
+      "Desenvolvi APIs RESTful com Java e JAX-RS para plataforma de pesquisa científica.",
+      "Mantive banco de dados MySQL e integrei serviços externos via Git e pipelines CI.",
+      "Colaborei em projeto acadêmico com foco em usabilidade e acessibilidade.",
+    ],
+    skills: [
+      SkillNames.JAVA,
+      SkillNames.JAXRS,
+      SkillNames.MYSQL,
+      SkillNames.GIT,
+    ],
+  },
+  {
+    id: 3,
+    startDate: "Mar 2024",
+    endDate: "Presente",
+    title: "Backend Developer",
+    company: "TEMM CODE",
+    description: [
+      "Construí microsserviços com Java e Spring Boot seguindo princípios SOLID.",
+      "Escrevi testes unitários com JUnit e Mockito garantindo cobertura e qualidade.",
+      "Participei de revisões de código e práticas de Clean Architecture.",
+    ],
+    skills: [
+      SkillNames.JAVA,
+      SkillNames.SPRINGBOOT,
+      SkillNames.GIT,
+    ],
+  },
+  {
+    id: 4,
+    startDate: "Jan 2024",
+    endDate: "Fev 2025",
+    title: "Fullstack Developer",
+    company: "GaropaBus",
+    description: [
+      "Desenvolvi sistema de transporte público como TCC (projeto de conclusão de curso).",
+      "Implementei pipeline CI/CD com GitHub Actions e deploy automatizado via Docker.",
+      "Backend em Python/Django com PostgreSQL e frontend responsivo.",
+    ],
+    skills: [
+      SkillNames.PYTHON,
+      SkillNames.DJANGO,
+      SkillNames.POSTGRES,
+      SkillNames.DOCKER,
+      SkillNames.GITHUBACTIONS,
+    ],
+  },
+];
 
 export const themeDisclaimers = {
   light: [
