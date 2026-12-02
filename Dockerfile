@@ -3,7 +3,7 @@
 # Multi-stage build para otimizar o tamanho da imagem final
 
 # Stage 1: Build dependencies e aplicação
-FROM node:18-alpine AS builder
+FROM node:20-alpine AS builder
 
 # Instalar dependências necessárias para algumas bibliotecas nativas
 RUN apk add --no-cache libc6-compat
@@ -15,7 +15,7 @@ WORKDIR /app
 COPY package.json package-lock.json* ./
 
 # Instalar dependências
-RUN npm ci
+RUN npm ci --legacy-peer-deps
 
 # Copiar todo o código fonte
 COPY . .
@@ -31,7 +31,7 @@ ENV NEXT_PUBLIC_WS_URL="WS_URL"
 RUN npm run build
 
 # Stage 2: Produção - imagem final otimizada
-FROM node:18-alpine AS runner
+FROM node:20-alpine AS runner
 
 # Instalar dependências do sistema
 RUN apk add --no-cache libc6-compat
