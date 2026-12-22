@@ -14,7 +14,7 @@ Portfólio pessoal com um teclado 3D interativo, em que cada tecla é uma tecnol
 
 - **Skills:** teclado 3D com 24 teclas, que respondem ao mouse, ao toque e ao teclado físico.
 - **Experiência:** minha trajetória profissional.
-- **Projetos:** detalhes do GaropaBus, com imagens.
+- **Projetos:** Floripa Bus e GaropaBus, com detalhes e imagens.
 - **Contato:** formulário com envio de e-mail pelo Resend.
 - Tema claro e escuro, layout para celular e opção de reduzir as animações.
 

@@ -11,6 +11,14 @@ import "@splidejs/react-splide/css";
 const PROJECTS = [
   {
     id: 1,
+    name: "Floripa Bus",
+    description:
+      "Os ônibus de Florianópolis em tempo real: um coletor em Go registra o GPS 24 horas por dia e um mapa mostra cada ônibus e o histórico de cada linha.",
+    link: "https://floripabus.natan.cc",
+    images: ["/assets/projects-screenshots/floripa-bus/linha.png"],
+  },
+  {
+    id: 2,
     name: "Garopabus",
     description:
       "Solução acessível e digital para o transporte público de Garopaba: rotas, horários e pontos de parada em um mapa interativo.",
@@ -25,16 +33,16 @@ const PROJECTS = [
 function Page() {
   return (
     <>
-      <div className="container mx-auto md:px-[50px] xl:px-[150px] text-zinc-300 h-full">
-        <h1 className="text-4xl mt-[100px] mb-[50px]">Projetos</h1>
-        <ul className="grid  md:grid-cols-2 lg:grid-cols-3 gap-10 place-content-around ">
+      <div className="container mx-auto px-4 pt-[100px] pb-24 text-zinc-300">
+        <h1 className="text-4xl text-center mb-[50px]">Projetos</h1>
+        <ul className="flex flex-wrap justify-center gap-8">
           {PROJECTS.map((project) => (
             <li
-              className="w-[300px] h-[400px] border-[.5px] rounded-md border-zinc-600"
+              className="w-full max-w-[420px] border-[.5px] rounded-md border-zinc-600"
               key={project.id}
               style={{ backdropFilter: "blur(2px)" }}
             >
-              <div className="h-[200px]">
+              <div className="h-[260px]">
                 <Splide
                   options={{
                     type: "loop",
@@ -53,10 +61,9 @@ function Page() {
                       <Image
                         src={image}
                         alt={`Captura de tela do ${project.name}`}
-                        className="w-[300px] h-[200px] rounded-md bg-zinc-900 "
-                        width={300}
-                        height={400}
-                        style={{ height: "200px" }}
+                        className="w-full h-[260px] object-cover object-top rounded-md bg-zinc-900"
+                        width={840}
+                        height={520}
                       />
                     </SplideSlide>
                   ))}

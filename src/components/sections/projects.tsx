@@ -18,12 +18,20 @@ import { SectionHeader } from "./section-header";
 
 import SectionWrapper from "../ui/section-wrapper";
 import ScrollingPreview from "../scrolling-preview";
+import { cn } from "@/lib/utils";
 
 const ProjectsSection = () => {
   return (
     <SectionWrapper id="projects" className="max-w-7xl mx-auto md:min-h-[130vh] px-4">
       <SectionHeader id="projects" title="Projetos" />
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+      <div
+        className={cn(
+          "grid grid-cols-1 gap-4",
+          projects.length < 3
+            ? "md:grid-cols-2 md:gap-6 max-w-5xl mx-auto"
+            : "md:grid-cols-3"
+        )}
+      >
         {projects.map((project) => (
           <ProjectCard key={project.id} project={project} />
         ))}
@@ -40,7 +48,7 @@ const ProjectCard = ({ project }: { project: Project }) => {
       <ResponsiveDialog>
         <ResponsiveDialogTrigger className="bg-transparent flex justify-center w-full">
           <div
-            className="group relative w-full max-w-[400px] h-auto rounded-lg overflow-hidden ring-1 ring-white/5"
+            className="group relative w-full max-w-[500px] h-auto rounded-lg overflow-hidden ring-1 ring-white/5"
             style={{ aspectRatio: "3/2" }}
             onMouseEnter={() => setIsHovered(true)}
             onMouseLeave={() => setIsHovered(false)}

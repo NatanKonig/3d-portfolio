@@ -5,14 +5,19 @@ import { ArrowUpRight } from "lucide-react";
 import Link from "next/link";
 import { ReactNode } from "react";
 import {
+  SiAstro,
   SiCss3,
   SiDjango,
   SiDocker,
   SiGithubactions,
+  SiGo,
   SiHtml5,
   SiJavascript,
+  SiMaplibre,
   SiPostgresql,
   SiPython,
+  SiTimescale,
+  SiTypescript,
 } from "react-icons/si";
 const BASE_PATH = "/assets/projects-screenshots";
 
@@ -102,6 +107,36 @@ const PROJECT_SKILLS = {
     fg: "white",
     icon: <SiGithubactions />,
   },
+  ts: {
+    title: "TypeScript",
+    bg: "black",
+    fg: "white",
+    icon: <SiTypescript />,
+  },
+  astro: {
+    title: "Astro",
+    bg: "black",
+    fg: "white",
+    icon: <SiAstro />,
+  },
+  maplibre: {
+    title: "MapLibre",
+    bg: "black",
+    fg: "white",
+    icon: <SiMaplibre />,
+  },
+  go: {
+    title: "Go",
+    bg: "black",
+    fg: "white",
+    icon: <SiGo />,
+  },
+  timescale: {
+    title: "TimescaleDB",
+    bg: "black",
+    fg: "white",
+    icon: <SiTimescale />,
+  },
 };
 export type Project = {
   id: string;
@@ -115,6 +150,64 @@ export type Project = {
   live: string;
 };
 const projects: Project[] = [
+  {
+    id: "floripa-bus",
+    category: "Dados em tempo real",
+    title: "Floripa Bus",
+    src: "/assets/projects-screenshots/floripa-bus/linha.png",
+    screenshots: ["linha.png"],
+    skills: {
+      frontend: [
+        PROJECT_SKILLS.ts,
+        PROJECT_SKILLS.astro,
+        PROJECT_SKILLS.maplibre,
+      ],
+      backend: [
+        PROJECT_SKILLS.go,
+        PROJECT_SKILLS.postgres,
+        PROJECT_SKILLS.timescale,
+        PROJECT_SKILLS.docker,
+        PROJECT_SKILLS.githubActions,
+      ],
+    },
+    live: "https://floripabus.natan.cc/",
+    github: "https://github.com/NatanKonig/floripa-bus",
+    get content() {
+      return (
+        <div>
+          <TypographyP className="font-mono text-2xl text-center">
+            Os ônibus de Florianópolis em tempo real.
+          </TypographyP>
+          <TypographyP className="font-mono">
+            O Floripa Bus registra 24 horas por dia a posição de GPS dos ônibus de Florianópolis. Um mapa interativo mostra onde cada ônibus está e como cada linha rodou ao longo do dia.
+          </TypographyP>
+
+          <ProjectsLinks live={this.live} repo={this.github} />
+
+          <TypographyH3 className="my-4 mt-8">Funcionalidades</TypographyH3>
+          <p className="font-mono mb-2">
+            O mapa ao vivo anima cada ônibus pelo desenho do trajeto, sempre entre duas leituras reais de GPS. Ao abrir uma linha, dá para comparar o dia de hoje com as últimas três semanas: ônibus em circulação, viagens registradas, intervalo entre ônibus e tempo de viagem.
+          </p>
+          <SlideShow images={[`${BASE_PATH}/floripa-bus/linha.png`]} />
+
+          <TypographyH3 className="my-4 mt-8">Desafio</TypographyH3>
+          <p className="font-mono mb-2">
+            A fonte dos dados só responde um sentido de linha por vez, e a rede tem 189 linhas e 471 sentidos. Com um limite de 4 requisições por segundo, para não sobrecarregar a fonte, não dá para consultar tudo a cada 30 segundos. O coletor usa uma fila de prioridade e a tabela horária para decidir o que perguntar: sentidos com ônibus rodando são consultados com frequência, e os vazios esperam até a próxima partida.
+          </p>
+
+          <TypographyH3 className="my-4 mt-8">Tecnologia</TypographyH3>
+          <p className="font-mono mb-2">
+            O coletor e a API foram escritos em Go. Os dados ficam em PostgreSQL, com TimescaleDB para as séries temporais e PostGIS para os trajetos e as paradas. O site usa Astro e TypeScript, com MapLibre e deck.gl no mapa. O GitHub Actions gera as imagens Docker para ARM64, que rodam em uma VPS com Docker Compose e Traefik.
+          </p>
+
+          <TypographyH3 className="my-4 mt-8">Sobre os dados</TypographyH3>
+          <p className="font-mono mb-2">
+            Projeto independente e não oficial, sem vínculo com a Prefeitura ou com o consórcio que opera os ônibus. Uma viagem sem GPS registrado não significa que o ônibus não rodou.
+          </p>
+        </div>
+      );
+    },
+  },
   {
     id: "garopabus",
     category: "Transporte Público",
