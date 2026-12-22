@@ -178,14 +178,14 @@ export function createKeyboardScene(skills: readonly KeyboardSkill[], columns = 
     return { skill, nodeId, motionId, materialId, pressedStateId, labelId: label(skill.label, skill.shortDescription) };
   });
 
-  // Unlit image planes preserve the original artwork under any scene lighting.
+  // Unlit image planes keep the monkey artwork readable under any scene lighting.
   // Original Spline frame center/rotation, converted from 296.7413-unit caps.
-  const catId = group("Bongo cat", layout, [-0.277, 2.356, outerZ - 0.631]);
+  const catId = group("Bongo monkey", layout, [-0.277, 2.356, outerZ - 0.631]);
   doc.nodes[catId].transform.rotation = [-141.199253, -1.535221, -167.469916].map((angle) => angle * Math.PI / 180) as Vec3;
   doc.nodes[catId].visible = false;
   const catAssetId = newId("as");
-  doc.assets[catAssetId] = { id: catAssetId, kind: "glb", name: "/assets/keyboard/bongo-frames.glb",
-    hash: "2a16506ae6e6b571fc02a73e6822345a73e15de05a5a13b86a391fafd94fa908", size: 28292 };
+  doc.assets[catAssetId] = { id: catAssetId, kind: "glb", name: "/assets/keyboard/monkey-frames.glb",
+    hash: "c831155b661ffd1af052f81916b6607c9d640666418a7cc720e8884c5d137ab7", size: 200160 };
   const frameIds = [0, 1].map((frame) => add({
     id: newId("nd"), name: `Bongo frame ${frame + 1}`, type: "model", assetId: catAssetId, path: String(frame),
     transform: transform([0, -5.336 * 289 / 457 / 2, 0], [5.336, 5.336 * 289 / 457, 1]),
