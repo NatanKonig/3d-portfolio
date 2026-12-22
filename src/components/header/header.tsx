@@ -60,7 +60,7 @@ const Header = ({ loader }: HeaderProps) => {
         <Button
           variant={"ghost"}
           onClick={() => setIsActive(!isActive)}
-          aria-label={isActive ? "Close menu" : "Open menu"}
+          aria-label={isActive ? "Fechar menu" : "Abrir menu"}
           aria-expanded={isActive}
           className={cn(
             styles.el,
@@ -88,6 +88,7 @@ const Header = ({ loader }: HeaderProps) => {
         variants={background}
         initial="initial"
         animate={isActive ? "open" : "closed"}
+        onClick={() => setIsActive(false)}
         className={styles.background}
       ></motion.div>
       <AnimatePresence mode="wait">

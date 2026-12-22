@@ -6,20 +6,29 @@ import RemoteCursors from "@/components/realtime/remote-cursors";
 import EasterEggs from "@/components/easter-eggs";
 import ElasticCursor from "@/components/ui/ElasticCursor";
 import RadialMenu from "@/components/radial-menu/index";
+import MotionNudge from "@/components/motion-nudge";
+import { usePerfProfile } from "@/hooks/use-perf-profile";
 
 export default function AppOverlays() {
-  const isHome = usePathname() === "/";
+  const pathname = usePathname();
+  const isHome = pathname === "/";
+
+  const { particleCount, maxDpr, disableDecorative } = usePerfProfile();
 
   return (
     <>
-      <Particles
-        className="fixed inset-0 -z-10 animate-fade-in"
-        quantity={100}
-      />
+      {particleCount > 0 && (
+        <Particles
+          className="fixed inset-0 -z-10 animate-fade-in"
+          quantity={particleCount}
+          maxDpr={maxDpr}
+        />
+      )}
       {isHome && <RemoteCursors />}
-      <EasterEggs />
-      <ElasticCursor />
+      {!disableDecorative && <EasterEggs />}
+      {!disableDecorative && <ElasticCursor />}
       {isHome && <RadialMenu />}
+      {isHome && <MotionNudge />}
     </>
   );
 }

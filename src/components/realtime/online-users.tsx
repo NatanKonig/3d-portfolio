@@ -12,7 +12,6 @@ import {
   TooltipProvider,
   TooltipTrigger,
 } from "@/components/ui/tooltip";
-import { motion, AnimatePresence } from "motion/react";
 
 import { SocketContext, Message, ChatItem } from "@/contexts/socketio";
 import { useToast } from "@/components/ui/use-toast";
@@ -33,7 +32,7 @@ import { THEME } from "./constants";
 import { getAvatarUrl } from "@/lib/avatar";
 
 const OnlineUsers = () => {
-  const { socket, users: _users, msgs, hasMoreMessages, loadingHistory, fetchOlderMessages, initStatus, fetchInitialMessages } = useContext(SocketContext);
+  const { socket, users: _users, msgs, hasMoreMessages, loadingHistory, fetchOlderMessages, initStatus, fetchInitialMessages, sendMessage, resendMessage, discardMessage } = useContext(SocketContext);
   const users = Array.from(_users.values());
   const [showUserList, setShowUserList] = useState(false);
   const [isOpen, setIsOpen] = useState(false);
@@ -47,6 +46,7 @@ const OnlineUsers = () => {
   const { playSendSound, playReceiveSound } = useSounds();
   const connectionStatus = useConnectionStatus(socket);
   const prevMsgsLength = useRef(msgs.length);
+  const prevLastMsgId = useRef(msgs[msgs.length - 1]?.id);
 
   // Driven by the server's "warning" event when msg-send is rate limited
   const [rateLimitedUntil, setRateLimitedUntil] = useState<number | null>(null);
@@ -69,6 +69,8 @@ const OnlineUsers = () => {
       // Skip sounds when receiving initial message history (large batch on connect)
       const isSmallBatch = msgs.length - prevMsgsLength.current <= 2;
       const lastMsg = msgs[msgs.length - 1];
+      // same last msg = history prepend, not a new arrival
+      const isNew = lastMsg?.id !== prevLastMsgId.current;
       const isSystem = lastMsg && "type" in lastMsg && lastMsg.type === "system";
       let isRecent = true;
       if (lastMsg?.createdAt) {
@@ -76,41 +78,36 @@ const OnlineUsers = () => {
         if (Date.now() - msgTime > 10000) isRecent = false;
       }
 
-      if (isSmallBatch && isRecent && lastMsg && !isSystem) {
-        if (lastMsg.username === currentUser?.name) playSendSound();
-        else playReceiveSound();
+      // own sends play on submit, not on pending/echo
+      const isMine = lastMsg && !isSystem && (lastMsg as Message).sessionId === currentUser?.id;
+      if (isNew && isSmallBatch && isRecent && lastMsg && !isSystem && !isMine) {
+        playReceiveSound();
       }
     }
     prevMsgsLength.current = msgs.length;
-  }, [msgs, playSendSound, playReceiveSound, currentUser]);
+    prevLastMsgId.current = msgs[msgs.length - 1]?.id;
+  }, [msgs, playReceiveSound, currentUser]);
 
 
 
-  // Use custom hooks
+  const lastMsg = msgs[msgs.length - 1];
   const {
     chatContainer,
     showScrollButton,
     unreads,
+    unreadAfterId,
     scrollToBottom,
-    isAtBottomRef
   } = useChatScroll(
-    isOpen,
-    msgs.length,
-    currentUser?.id,
-    msgs[msgs.length - 1]?.sessionId,
-    msgs[0]?.id ? String(msgs[0].id) : undefined
+    msgs[0]?.id ? String(msgs[0].id) : undefined,
+    lastMsg?.id ? String(lastMsg.id) : undefined,
+    !!currentUser && lastMsg?.sessionId === currentUser.id
   );
 
   const {
     typingUsers,
     handleTyping,
     getTypingText
-  } = useTyping(
-    socket,
-    currentUser,
-    scrollToBottom,
-    isAtBottomRef
-  );
+  } = useTyping(socket, currentUser, _users);
 
   const handleEditLastMessage = useCallback(() => {
     if (!currentUser) return;
@@ -119,7 +116,7 @@ const OnlineUsers = () => {
       const item = msgs[i];
       if ("type" in item && item.type === "system") continue;
       const msg = item as Message;
-      if (msg.sessionId !== currentUser.id) continue;
+      if (msg.sessionId !== currentUser.id || msg.status) continue;
       if (new Date(msg.createdAt).getTime() < fiveMinAgo) break;
       setEditTarget(msg);
       return;
@@ -137,10 +134,9 @@ const OnlineUsers = () => {
       return;
     }
 
-    socket?.emit("msg-send", {
-      content: cmd.content,
-      ...(replyTarget && { replyTo: replyTarget.id }),
-    });
+    if (!currentUser) return;
+    sendMessage(cmd.content, currentUser, replyTarget);
+    playSendSound();
     setReplyTarget(null);
   };
 
@@ -191,21 +187,7 @@ const OnlineUsers = () => {
           if (!newOpen) setShowUserList(false)
         }}
       >
-        <div className="flex items-center gap-2">
-          {/* Feature 4: "N people here" label */}
-          <AnimatePresence>
-            {users.length >= 2 && !isOpen && (
-              <motion.span
-                initial={{ opacity: 0, x: 5 }}
-                animate={{ opacity: 1, x: 0 }}
-                exit={{ opacity: 0, x: 5 }}
-                className={cn("text-xs hidden md:block font-medium whitespace-nowrap select-none", THEME.text.secondary)}
-              >
-                {users.length} people here
-              </motion.span>
-            )}
-          </AnimatePresence>
-
+        <div className="flex items-center gap-2" data-no-custom-cursor="true">
           <TooltipProvider delayDuration={300}>
             <Tooltip>
               <TooltipTrigger asChild>
@@ -214,31 +196,14 @@ const OnlineUsers = () => {
                     variant="ghost"
                     className={cn(
                       "mr-4 h-11 w-12 shadow-lg transition-all duration-300 z-50 p-0",
-                      "bg-background/20 hover:bg-background/80 backdrop-blur-sm border-2 border-white/30 rounded-lg",
-                      !isOpen && unreads > 0 && "animate-pulse border-green-500/50"
+                      "bg-background/20 hover:bg-background/80 backdrop-blur-sm border-2 border-white/30 rounded-lg"
                     )}
+                    aria-label={unreads > 0 ? `Open chat, ${unreads} unread` : `Open chat, ${users.length} online`}
                   >
                     <div className="relative flex items-center justify-center w-full h-full">
-                      <div className="relative">
-                        <motion.div
-                          initial={{ scale: 0.5, opacity: 1 }}
-                          animate={{ scale: [0.1, 2], opacity: [1, 0] }}
-                          transition={{
-                            duration: .4,
-                            delay: 0,
-                            ease: "easeOut",
-                            repeat: Infinity,
-                            repeatDelay: 2,
-                          }}
-                          className={cn("absolute -inset-1 rounded-full", unreads > 0 ? "bg-green-500/40" : "bg-transparent")}
-                        />
-                        <Users2 className="w-6 h-6" />
-                      </div>
+                      <Users2 className="w-6 h-6" />
 
-                      <span className={cn(
-                        "absolute -top-1 -right-1 flex h-5 w-5 items-center justify-center rounded-full text-[10px] font-bold transition-colors",
-                        unreads > 0 ? "bg-green-500 text-white" : "bg-red-500 text-white"
-                      )}>
+                      <span className="absolute -top-1 -right-1 flex h-5 w-5 items-center justify-center rounded-full bg-red-500 text-[10px] font-bold text-white">
                         {unreads > 0 ? unreads : users.length}
                       </span>
                     </div>
@@ -295,10 +260,12 @@ const OnlineUsers = () => {
                   )}
                   onClick={() => setIsEditingProfile(true)}
                   title="Edit Profile"
+                  aria-label="Edit profile"
                 >
                   <div className="relative w-8 h-8">
                     <img
                       src={getAvatarUrl(currentUser.avatar)}
+                      alt=""
                       className="w-full h-full rounded-full ring-1 ring-black/10 dark:ring-white/10"
                       style={{ backgroundColor: currentUser.color || '#60a5fa' }}
                     />
@@ -322,6 +289,8 @@ const OnlineUsers = () => {
                   showUserList && cn(THEME.text.header, THEME.bg.active)
                 )}
                 onClick={() => setShowUserList(!showUserList)}
+                aria-label={`${users.length} online, show user list`}
+                aria-pressed={showUserList}
               >
                 <div className="flex items-center gap-1">
                   <div className="w-2 h-2 bg-green-500 rounded-full" aria-label="Online" role="status" />
@@ -352,6 +321,7 @@ const OnlineUsers = () => {
               loadingHistory={loadingHistory}
               onLoadMore={fetchOlderMessages}
               initStatus={initStatus}
+              unreadAfterId={unreadAfterId}
             />
 
             <ChatInput

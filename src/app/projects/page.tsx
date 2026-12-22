@@ -12,59 +12,21 @@ const PROJECTS = [
   {
     id: 1,
     name: "Garopabus",
-    description: `Dive into CodingDucks, a fusion of CodePen's creative playground with LeetCode's problem-solving realm.
-Whether you're a newbie or a seasoned coder, join the community to paddle through coding adventures and let your
-creativity soar.`,
+    description:
+      "Solução acessível e digital para o transporte público de Garopaba: rotas, horários e pontos de parada em um mapa interativo.",
     link: "https://garopabus.uk",
     images: [
-      "/assets/projects-screenshots/garopabus/1.png",
-      "/assets/projects-screenshots/garopabus/2.png",
-      "/assets/projects-screenshots/garopabus/3.png",
-      "/assets/projects-screenshots/garopabus/4.png",
-      "/assets/projects-screenshots/garopabus/5.png",
+      "/assets/projects-screenshots/garopabus/landing.png",
+      "/assets/projects-screenshots/garopabus/mapa.png",
+      "/assets/projects-screenshots/garopabus/rotas.png",
     ],
   },
-//   {
-//     id: 2,
-//     name: "Ghost Chat",
-//     description: `GhostChat is an anonymous messaging app that allows users to connect without revealing their identities. 
-// Join the community for intriguing conversations and mysterious encounters.`,
-//     link: "https://ghostchatt.vercel.app/",
-//     images: [
-//       "/assets/projects-screenshots/ghostchat/1.png",
-//       "/assets/projects-screenshots/ghostchat/2.png",
-//       "/assets/projects-screenshots/ghostchat/3.png",
-//       "/assets/projects-screenshots/ghostchat/4.png",
-//     ],
-//   },
-//   {
-//     id: 3,
-//     name: "Coupon Luxury",
-//     description: `Welcome to CouponLuxury, your destination for exclusive discounts and savings. Explore the platform to find the
-// best deals on luxury brands and products. Join our savvy community of shoppers and unlock access to premium coupons.`,
-//     link: "https://www.couponluxury.com/",
-//     images: [
-//       "/assets/projects-screenshots/couponluxury/1.png",
-//       "/assets/projects-screenshots/couponluxury/2.png",
-//       "/assets/projects-screenshots/couponluxury/3.png",
-//       "/assets/projects-screenshots/couponluxury/4.png",
-//       "/assets/projects-screenshots/couponluxury/5.png",
-//     ],
-//   },
-//   {
-//     id: 4,
-//     name: "JNTUA Results Analyser",
-//     description: `the go-to app for JNTUA students, empowering them to analyze, compare, and view classwise results effortlessly.
-//      Dive into your academic journey with ease, track your progress, and gain valuable insights.`,
-//     link: "/projects/4",
-//     images: ["/assets/projects-screenshots/jra/1.png"],
-//   },
 ];
 function Page() {
   return (
     <>
       <div className="container mx-auto md:px-[50px] xl:px-[150px] text-zinc-300 h-full">
-        <h1 className="text-4xl mt-[100px] mb-[50px]">Projects</h1>
+        <h1 className="text-4xl mt-[100px] mb-[50px]">Projetos</h1>
         <ul className="grid  md:grid-cols-2 lg:grid-cols-3 gap-10 place-content-around ">
           {PROJECTS.map((project) => (
             <li
@@ -84,13 +46,13 @@ function Page() {
                     easing: "cubic-bezier(0.25, 1, 0.5, 1)",
                     arrows: false,
                   }}
-                  aria-label="My Favorite Images"
+                  aria-label={`Imagens do projeto ${project.name}`}
                 >
                   {project.images.map((image) => (
                     <SplideSlide key={image}>
                       <Image
                         src={image}
-                        alt={`screenshot of "${project.name}`}
+                        alt={`Captura de tela do ${project.name}`}
                         className="w-[300px] h-[200px] rounded-md bg-zinc-900 "
                         width={300}
                         height={400}

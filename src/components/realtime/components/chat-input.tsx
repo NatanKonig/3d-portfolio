@@ -208,7 +208,15 @@ export const ChatInput = ({ onSendMessage, onTyping, placeholder = "Message", re
           </span>
         </div>
       )}
-      <div className={cn("relative rounded-lg p-2.5 flex items-center gap-2", THEME.bg.tertiary, (replyTarget || editTarget || rateLimitSeconds > 0) && "rounded-t-none")}>
+      <div
+        className={cn("relative rounded-lg p-2.5 flex items-center gap-2 cursor-text", THEME.bg.tertiary, (replyTarget || editTarget || rateLimitSeconds > 0) && "rounded-t-none")}
+        // textarea is one line tall -> padding clicks focus it too
+        onMouseDown={(e) => {
+          if (e.target !== e.currentTarget) return;
+          e.preventDefault();
+          textareaRef.current?.focus();
+        }}
+      >
         {showCommands && !editTarget && (
           <SlashCommandMenu
             query={commandQuery}
@@ -238,6 +246,7 @@ export const ChatInput = ({ onSendMessage, onTyping, placeholder = "Message", re
               className={cn("h-7 w-7 shrink-0", THEME.text.secondary, THEME.bg.itemHover)}
               onClick={cancelEdit}
               title="Cancel edit"
+              aria-label="Cancel edit"
             >
               <X className="w-4 h-4" />
             </Button>
@@ -247,6 +256,7 @@ export const ChatInput = ({ onSendMessage, onTyping, placeholder = "Message", re
               className="h-7 w-7 shrink-0 text-[#5865f2] hover:bg-[#5865f2]/10"
               onClick={handleSend}
               title="Save edit"
+              aria-label="Save edit"
             >
               <Check className="w-4 h-4" />
             </Button>
@@ -257,6 +267,7 @@ export const ChatInput = ({ onSendMessage, onTyping, placeholder = "Message", re
             variant="ghost"
             className={cn("h-8 w-8 shrink-0", THEME.text.secondary, THEME.bg.itemHover)}
             onClick={handleSend}
+            aria-label="Send message"
           >
             <Send className="w-4 h-4" />
           </Button>

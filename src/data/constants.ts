@@ -36,6 +36,12 @@ export type Skill = {
   shortDescription: string;
   color: string;
   icon: string;
+  /** Arte local da tecla 3D; sem ela, usa icon. */
+  keyboardIcon?: string;
+  /** Cor da tecla 3D, independente da cor usada no HTML. */
+  keyboardColor?: string;
+  /** KeyboardEvent.code (ex.: KeyJ). Sem ele, segue a ordem das teclas. */
+  shortcut?: string;
 };
 export const SKILLS: Record<SkillNames, Skill> = {
   [SkillNames.JS]: {
@@ -45,6 +51,8 @@ export const SKILLS: Record<SkillNames, Skill> = {
     shortDescription: "Linguagem base para desenvolvimento web frontend.",
     color: "#f7df1e",
     icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/javascript/javascript-original.svg",
+    keyboardIcon: "/assets/keyboard/logos/js.svg",
+    keyboardColor: "#ff9408",
   },
   [SkillNames.HTML]: {
     id: 2,
@@ -53,6 +61,8 @@ export const SKILLS: Record<SkillNames, Skill> = {
     shortDescription: "Linguagem de marcação usada para estruturar páginas web.",
     color: "#e34c26",
     icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/html5/html5-original.svg",
+    keyboardIcon: "/assets/keyboard/logos/html.svg",
+    keyboardColor: "#e34c26",
   },
   [SkillNames.CSS]: {
     id: 3,
@@ -61,6 +71,8 @@ export const SKILLS: Record<SkillNames, Skill> = {
     shortDescription: "Folhas de estilo para design e layout de páginas web.",
     color: "#1572B6",
     icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/css3/css3-original.svg",
+    keyboardIcon: "/assets/keyboard/logos/css.svg",
+    keyboardColor: "#1572b6",
   },
   [SkillNames.PYTHON]: {
     id: 4,
@@ -69,6 +81,8 @@ export const SKILLS: Record<SkillNames, Skill> = {
     shortDescription: "Linguagem versátil usada para automações e backend.",
     color: "#3776AB",
     icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/python/python-original.svg",
+    keyboardIcon: "/assets/keyboard/logos/python.svg",
+    keyboardColor: "#3776ab",
   },
   [SkillNames.DJANGO]: {
     id: 5,
@@ -77,6 +91,8 @@ export const SKILLS: Record<SkillNames, Skill> = {
     shortDescription: "Framework backend em Python para desenvolvimento web rápido.",
     color: "#092E20",
     icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/django/django-original.svg",
+    keyboardIcon: "/assets/keyboard/logos/django.svg",
+    keyboardColor: "#0c4b33",
   },
   [SkillNames.JAVA]: {
     id: 6,
@@ -85,6 +101,8 @@ export const SKILLS: Record<SkillNames, Skill> = {
     shortDescription: "Linguagem robusta e orientada a objetos, amplamente usada em backend.",
     color: "#007396",
     icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/java/java-original.svg",
+    keyboardIcon: "/assets/keyboard/logos/java.svg",
+    keyboardColor: "#e76f00",
   },
   [SkillNames.SPRINGBOOT]: {
     id: 7,
@@ -93,6 +111,8 @@ export const SKILLS: Record<SkillNames, Skill> = {
     shortDescription: "Framework Java para criação de APIs rápidas e produtivas.",
     color: "#6DB33F",
     icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/spring/spring-original.svg",
+    keyboardIcon: "/assets/keyboard/logos/springboot.svg",
+    keyboardColor: "#5aa02c",
   },
   [SkillNames.POSTGRES]: {
     id: 8,
@@ -101,6 +121,8 @@ export const SKILLS: Record<SkillNames, Skill> = {
     shortDescription: "Banco de dados relacional avançado e open-source.",
     color: "#336791",
     icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/postgresql/postgresql-original.svg",
+    keyboardIcon: "/assets/keyboard/logos/postgres.svg",
+    keyboardColor: "#146888",
   },
   [SkillNames.MYSQL]: {
     id: 9,
@@ -109,6 +131,8 @@ export const SKILLS: Record<SkillNames, Skill> = {
     shortDescription: "Sistema de gerenciamento de banco de dados relacional popular.",
     color: "#4479A1",
     icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/mysql/mysql-original.svg",
+    keyboardIcon: "/assets/keyboard/logos/mysql.svg",
+    keyboardColor: "#00758f",
   },
   [SkillNames.POSTMAN]: {
     id: 10,
@@ -117,6 +141,8 @@ export const SKILLS: Record<SkillNames, Skill> = {
     shortDescription: "Ferramenta para testar e documentar APIs REST.",
     color: "#FF6C37",
     icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/postman/postman-original.svg",
+    keyboardIcon: "/assets/keyboard/logos/postman.svg",
+    keyboardColor: "#ff6c37",
   },
   [SkillNames.GIT]: {
     id: 11,
@@ -125,6 +151,8 @@ export const SKILLS: Record<SkillNames, Skill> = {
     shortDescription: "Sistema de controle de versão distribuído.",
     color: "#F05032",
     icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/git/git-original.svg",
+    keyboardIcon: "/assets/keyboard/logos/git.svg",
+    keyboardColor: "#ff4622",
   },
   [SkillNames.GITHUB]: {
     id: 12,
@@ -133,6 +161,8 @@ export const SKILLS: Record<SkillNames, Skill> = {
     shortDescription: "Plataforma para hospedagem e colaboração em repositórios Git.",
     color: "#181717",
     icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/github/github-original.svg",
+    keyboardIcon: "/assets/keyboard/logos/github.svg",
+    keyboardColor: "#333537",
   },
   [SkillNames.API]: {
     id: 13,
@@ -141,6 +171,8 @@ export const SKILLS: Record<SkillNames, Skill> = {
     shortDescription: "Interface para comunicação entre sistemas via HTTP.",
     color: "#4A90E2",
     icon: "https://cdn-icons-png.flaticon.com/512/3050/3050525.png", // ou outro SVG se preferir
+    keyboardIcon: "/assets/keyboard/logos/api.svg",
+    keyboardColor: "#4a90e2",
   },
   [SkillNames.VSCODE]: {
     id: 14,
@@ -149,6 +181,8 @@ export const SKILLS: Record<SkillNames, Skill> = {
     shortDescription: "Editor de código leve, rápido e extensível.",
     color: "#007ACC",
     icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/vscode/vscode-original.svg",
+    keyboardIcon: "/assets/keyboard/logos/vscode.svg",
+    keyboardColor: "#007acc",
   },
   [SkillNames.JWT]: {
     id: 15,
@@ -157,6 +191,8 @@ export const SKILLS: Record<SkillNames, Skill> = {
     shortDescription: "Método seguro para autenticação baseada em tokens.",
     color: "#000000",
     icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/jwt/jwt-original.svg", // usar ícone customizado se quiser
+    keyboardIcon: "/assets/keyboard/logos/jwt.svg",
+    keyboardColor: "#7b2ff7",
   },
   [SkillNames.LINUX]: {
     id: 16,
@@ -165,6 +201,8 @@ export const SKILLS: Record<SkillNames, Skill> = {
     shortDescription: "Sistema operacional open-source amplamente usado em servidores.",
     color: "#FCC624",
     icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/linux/linux-original.svg",
+    keyboardIcon: "/assets/keyboard/logos/linux.svg",
+    keyboardColor: "#333537",
   },
   [SkillNames.DOCKER]: {
     id: 17,
@@ -173,6 +211,8 @@ export const SKILLS: Record<SkillNames, Skill> = {
     shortDescription: "Plataforma para criação e gerenciamento de contêineres.",
     color: "#2496ED",
     icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/docker/docker-original.svg",
+    keyboardIcon: "/assets/keyboard/logos/docker.svg",
+    keyboardColor: "#009fe8",
   },
   [SkillNames.NGINX]: {
     id: 18,
@@ -181,6 +221,8 @@ export const SKILLS: Record<SkillNames, Skill> = {
     shortDescription: "Servidor web e proxy reverso de alto desempenho.",
     color: "#009639",
     icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/nginx/nginx-original.svg",
+    keyboardIcon: "/assets/keyboard/logos/nginx.svg",
+    keyboardColor: "#00a20b",
   },
   [SkillNames.AWS]: {
     id: 19,
@@ -189,6 +231,8 @@ export const SKILLS: Record<SkillNames, Skill> = {
     shortDescription: "Plataforma de serviços de computação em nuvem da Amazon.",
     color: "#FF9900",
     icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/amazonwebservices/amazonwebservices-original.svg",
+    keyboardIcon: "/assets/keyboard/logos/aws.svg",
+    keyboardColor: "#ff9208",
   },
   [SkillNames.GITHUBACTIONS]: {
     id: 20,
@@ -197,6 +241,8 @@ export const SKILLS: Record<SkillNames, Skill> = {
     shortDescription: "Ferramenta de CI/CD integrada ao GitHub.",
     color: "#2088FF",
     icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/github/github-original.svg",
+    keyboardIcon: "/assets/keyboard/logos/githubactions.svg",
+    keyboardColor: "#2088ff",
   },
   [SkillNames.FASTAPI]: {
     id: 21,
@@ -205,6 +251,8 @@ export const SKILLS: Record<SkillNames, Skill> = {
     shortDescription: "Framework Python moderno e rápido para construção de APIs.",
     color: "#009688",
     icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/fastapi/fastapi-original.svg",
+    keyboardIcon: "/assets/keyboard/logos/fastapi.svg",
+    keyboardColor: "#009688",
   },
   [SkillNames.MONGODB]: {
     id: 22,
@@ -213,6 +261,8 @@ export const SKILLS: Record<SkillNames, Skill> = {
     shortDescription: "Banco de dados NoSQL orientado a documentos.",
     color: "#47A248",
     icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/mongodb/mongodb-original.svg",
+    keyboardIcon: "/assets/keyboard/logos/mongodb.svg",
+    keyboardColor: "#00c51b",
   },
   [SkillNames.RABBITMQ]: {
     id: 23,
@@ -221,6 +271,8 @@ export const SKILLS: Record<SkillNames, Skill> = {
     shortDescription: "Message broker para comunicação assíncrona entre serviços.",
     color: "#FF6600",
     icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/rabbitmq/rabbitmq-original.svg",
+    keyboardIcon: "/assets/keyboard/logos/rabbitmq.svg",
+    keyboardColor: "#ff6600",
   },
   [SkillNames.JAXRS]: {
     id: 24,
@@ -229,6 +281,8 @@ export const SKILLS: Record<SkillNames, Skill> = {
     shortDescription: "API Java para desenvolvimento de serviços web RESTful.",
     color: "#007396",
     icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/java/java-original.svg",
+    keyboardIcon: "/assets/keyboard/logos/java.svg",
+    keyboardColor: "#b8541a",
   },
   [SkillNames.GRAPHQL]: {
     id: 25,
@@ -237,6 +291,8 @@ export const SKILLS: Record<SkillNames, Skill> = {
     shortDescription: "Linguagem de consulta para APIs com tipagem forte e flexível.",
     color: "#E10098",
     icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/graphql/graphql-plain.svg",
+    keyboardIcon: "/assets/keyboard/logos/graphql.svg",
+    keyboardColor: "#e10098",
   },
   [SkillNames.KUBERNETES]: {
     id: 26,
@@ -245,6 +301,8 @@ export const SKILLS: Record<SkillNames, Skill> = {
     shortDescription: "Orquestração de contêineres em ambientes distribuídos.",
     color: "#326CE5",
     icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/kubernetes/kubernetes-plain.svg",
+    keyboardIcon: "/assets/keyboard/logos/kubernetes.svg",
+    keyboardColor: "#326ce5",
   },
   [SkillNames.PYDANTIC]: {
     id: 27,
@@ -253,6 +311,8 @@ export const SKILLS: Record<SkillNames, Skill> = {
     shortDescription: "Validação de dados e configuração em Python com tipagem.",
     color: "#E92063",
     icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/python/python-original.svg",
+    keyboardIcon: "/assets/keyboard/logos/pydantic.svg",
+    keyboardColor: "#e92063",
   },
   [SkillNames.ANGULAR]: {
     id: 28,
@@ -261,13 +321,15 @@ export const SKILLS: Record<SkillNames, Skill> = {
     shortDescription: "Framework frontend TypeScript para aplicações web escaláveis.",
     color: "#DD0031",
     icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/angularjs/angularjs-original.svg",
+    keyboardIcon: "/assets/keyboard/logos/angular.svg",
+    keyboardColor: "#dd0031",
   },
 };
 
 export type Experience = {
   id: number;
-  startDate: string;
-  endDate: string;
+  // mais de um período = retorno à mesma empresa, sem duplicar o card
+  periods: { start: string; end: string }[];
   title: string;
   company: string;
   description: string[];
@@ -277,8 +339,7 @@ export type Experience = {
 export const EXPERIENCE: Experience[] = [
   {
     id: 1,
-    startDate: "Jun 2025",
-    endDate: "Presente",
+    periods: [{ start: "Jun 2025", end: "Presente" }],
     title: "Desenvolvedor Backend",
     company: "Koper",
     description: [
@@ -302,8 +363,7 @@ export const EXPERIENCE: Experience[] = [
   },
   {
     id: 2,
-    startDate: "Mar 2024",
-    endDate: "Mai 2025",
+    periods: [{ start: "Mar 2024", end: "Mai 2025" }],
     title: "Desenvolvedor Backend",
     company: "TEMM CODE",
     description: [
@@ -320,8 +380,7 @@ export const EXPERIENCE: Experience[] = [
   },
   {
     id: 3,
-    startDate: "Ago 2023",
-    endDate: "Mar 2025",
+    periods: [{ start: "Ago 2023", end: "Mar 2025" }],
     title: "Desenvolvedor Backend",
     company: "Eusably",
     description: [
@@ -338,8 +397,7 @@ export const EXPERIENCE: Experience[] = [
   },
   {
     id: 4,
-    startDate: "Jan 2024",
-    endDate: "Fev 2025",
+    periods: [{ start: "Jan 2024", end: "Fev 2025" }],
     title: "Desenvolvedor Fullstack",
     company: "GaropaBus",
     description: [

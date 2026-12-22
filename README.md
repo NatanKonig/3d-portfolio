@@ -1,18 +1,32 @@
+<div align="center">
+
 # 🚀 3D Portfolio
 
-A jaw-dropping developer portfolio packed with interactive 3D animations, buttery smooth transitions, and a space-themed aesthetic. Not your average portfolio template! This one has a fully interactive 3D keyboard where each keycap is a skill.
+**A developer portfolio you can actually play with.** Press keys on a 3D keyboard, watch other visitors' cursors fly by, and chat with whoever's online.
 
-> **Free to use!** This portfolio is open source. If you use it, a credit/link back would be really appreciated 🙏
+### [✨ Live Demo → nareshkhatri.dev](https://nareshkhatri.dev)
+
+[![GitHub stars](https://img.shields.io/github/stars/Naresh-Khatri/3d-portfolio?style=flat&logo=github)](https://github.com/Naresh-Khatri/3d-portfolio/stargazers)
+[![Forks](https://img.shields.io/github/forks/Naresh-Khatri/3d-portfolio?style=flat&logo=github)](https://github.com/Naresh-Khatri/3d-portfolio/network/members)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+[![Next.js 16](https://img.shields.io/badge/Next.js-16-black?logo=next.js)](https://nextjs.org)
 
 [![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https://github.com/Naresh-Khatri/3d-portfolio)
 
-![Portfolio Preview](https://github.com/Naresh-Khatri/Portfolio/blob/main/public/assets/projects-screenshots/portfolio/landing.png?raw=true)
+<!-- swap for demo video: drag an .mp4 into the GitHub web editor, paste the user-attachments URL on its own line here -->
+![Portfolio Preview](https://github.com/Naresh-Khatri/3d-portfolio/blob/main/public/assets/projects-screenshots/portfolio/landing.png?raw=true)
+
+</div>
+
+> **Free to use!** This portfolio is open source. If you use it, a credit/link back would be really appreciated 🙏
 
 ## ✨ Features
 
-- **Interactive 3D Keyboard** — Custom Spline keyboard where each keycap represents a skill, revealing titles and descriptions on hover/press
+- **Interactive 3D Keyboard** — Programmatically generated Chibi keyboard where each keycap represents a skill, revealing titles and descriptions on hover/press. Try colors, logos, and layouts in the [Chibi keycap customizer](https://chibi.nareshkhatri.dev/demo/keycaps).
+- **Live Multiplayer** — See other visitors' cursors in realtime, who's online, and chat with them ([details](#-realtime-features-optional))
 - **Buttery Animations** — GSAP + Framer Motion powered scroll, hover, and reveal animations
 - **Space Theme** — Floating particles on a dark canvas for a cosmic vibe
+- **Easter Eggs** — Open DevTools and follow the clues 🐱
 - **Light & Dark Mode** — Full theme support with cheeky disclaimer toasts
 - **Responsive** — Works across all screen sizes
 - **Contact Form** — Email delivery via Resend
@@ -22,10 +36,10 @@ A jaw-dropping developer portfolio packed with interactive 3D animations, butter
 
 | Layer | Technologies |
 |---|---|
-| **Framework** | Next.js 14, React 18, TypeScript |
+| **Framework** | Next.js 16.2.2, React 19.2.4, TypeScript |
 | **Styling** | Tailwind CSS, Shadcn UI, Aceternity UI |
 | **Animation** | GSAP, Framer Motion |
-| **3D** | Spline Runtime |
+| **3D** | @chibi3d/runtime, Three.js, React Three Fiber |
 | **Email** | Resend |
 | **Misc** | Lenis (smooth scroll), Zod, next-themes |
 
@@ -35,8 +49,8 @@ A jaw-dropping developer portfolio packed with interactive 3D animations, butter
 
 ### Prerequisites
 
-- Node.js (v18+)
-- pnpm (recommended), npm, or yarn
+- Node.js 20.9+ for Next.js 16; use a current LTS release with pnpm 11
+- pnpm 11.20.0
 
 ### Installation
 
@@ -75,6 +89,23 @@ A jaw-dropping developer portfolio packed with interactive 3D animations, butter
     ```
 
 5. Open [http://localhost:3000](http://localhost:3000) and see the magic ✨
+
+---
+
+## Code checks
+
+Run these before opening a pull request:
+
+```bash
+pnpm lint
+pnpm typecheck
+```
+
+Next.js 16 no longer runs lint during builds. The ESLint CLI uses `eslint.config.mjs`. New React Compiler diagnostics for refs, immutability, effect state updates, and manual memoization report warnings while existing animation and realtime components are migrated. Hook ordering violations remain errors.
+
+Blog frontmatter requires a title, summary, and `publishedAt` date in `YYYY-MM-DD` format. Optional fields are `image`, `author`, and a list of `tags`. Invalid frontmatter raises a content error; unknown blog slugs return a 404.
+
+Files under `public/assets` can be replaced at the same URL and cache for one hour before revalidation. Next.js content-hashed static assets retain immutable caching.
 
 ---
 
@@ -118,29 +149,18 @@ Other files you'll want to customize:
 
 ---
 
-## ⌨️ Updating the 3D Keyboard Skills
+## ⌨️ Customize the 3D keyboard
 
-The 3D keyboard keycaps are baked into a Spline file. To update the skills displayed on the keyboard:
+Try colors, logos, and layouts in the [Chibi keycap customizer](https://chibi.nareshkhatri.dev/demo/keycaps), then apply your choices to `SKILLS` in [`src/data/constants.ts`](src/data/constants.ts):
 
-1. **Import** the `public/assets/skills-keyboard.spline` file into [Spline](https://spline.design/)
-2. **Unhide** the keycap objects you want to edit
-3. **Update** the logo images on each keycap to your new skill icons
-4. **Rename** each keycap object to match the skill's `name` field in `src/data/constants.ts` (e.g. `js`, `react`, `docker`)
-5. **Hide** all keycap objects again
-6. **Export** the scene and overwrite `public/assets/skills-keyboard.spline`
+- `keyboardColor`: keycap color, such as `"#ff9408"`.
+- `keyboardIcon`: copy an SVG URL from [thesvg.org](https://thesvg.org) and paste it here. You can also use a local file under `public/assets/keyboard/logos/`.
+- `label` and `shortDescription`: text shown when interacting with a key.
+- `shortcut`: optional physical key code, such as `"KeyQ"`. Keep shortcuts unique; defaults follow QWERTY letter order.
 
-After updating the Spline file, make sure `src/data/constants.ts` has matching entries for every skill on the keyboard:
+The demo accepts logo names too, but `keyboardIcon` needs an image URL or local asset path. Without keyboard overrides, keys use the skill's `color` and `icon`.
 
-```ts
-// Each keycap object name in Spline must match a key in SKILLS
-export const SKILLS: Record<SkillNames, Skill> = {
-  js: { name: "js", label: "JavaScript", shortDescription: "...", ... },
-  react: { name: "react", label: "React", shortDescription: "...", ... },
-  // ... add/remove entries to match your keyboard
-};
-```
-
-The `SkillNames` enum, `SKILLS` record, and the Spline keycap names must all stay in sync for the keyboard interactions to work correctly.
+Keys follow the order of `SKILLS`. To change the default six columns, pass a second argument to `createKeyboardScene` in [`keyboard-scene.tsx`](src/components/keyboard/keyboard-scene.tsx). Rows adjust automatically to the skill count.
 
 ---
 
@@ -151,11 +171,12 @@ The portfolio supports optional realtime features powered by a **separate backen
 - 🖱️ **Live cursors** — See other visitors' cursors in realtime
 - 👥 **Online presence** — Shows who's currently on the site
 - 💬 **Chat** — Live chat between visitors
+- **Zombie Survival** with multiplayer and leaderboards on the live site.
 
 These features activate automatically when the `NEXT_PUBLIC_WS_URL` environment variable is set. Without it, the portfolio works perfectly fine as a static site — no realtime features, no backend dependency.
 
 > [!NOTE]
-> The backend API is **not open source**. This is intentional! Too many people have cloned the portfolio and claimed they built it from scratch. The realtime server stays private to keep the live experience unique make make it standout.
+> The backend API is **not open source**. This is intentional! Too many people have cloned the portfolio and claimed they built it from scratch. The realtime server stays private to keep the live experience unique and make it stand out.
 
 
 ---

@@ -6,11 +6,14 @@ import {
   ReactNode,
   useContext,
   useRef,
+  useCallback,
 } from "react";
 import { AnimatePresence } from "motion/react";
+import { usePathname } from "next/navigation";
 
 import Loader from "./loader";
 import gsap from "gsap";
+import { usePerfProfile } from "@/hooks/use-perf-profile";
 
 type PreloaderContextType = {
   isLoading: boolean;
@@ -38,17 +41,32 @@ export const usePreloader = () => {
 };
 const LOADING_TIME = 2.5;
 function Preloader({ children, disabled = false }: PreloaderProps) {
-  const [isLoading, setIsLoading] = useState(true);
-  const [loadingPercent, setLoadingPercent] = useState(0);
+  const pathname = usePathname();
+  // Skip the loading splash for the résumé route (and anywhere it's disabled).
+  const skip = disabled || pathname?.startsWith("/resume");
+
+  const [isLoading, setIsLoading] = useState(!skip);
+  const [loadingPercent, setLoadingPercent] = useState(skip ? 100 : 0);
   const loadingTween = useRef<gsap.core.Tween>(null);
 
-  const bypassLoading = () => {
+  // The splash exists only to mask the Chibi 3D scene loading. On low-end /
+  // reduced-motion devices that scene is never loaded, so its onLoad (which
+  // normally dismisses the splash) never fires — bypass immediately instead of
+  // leaving the page stuck behind the loader.
+  const { disable3D, ready: perfReady } = usePerfProfile();
+
+  const bypassLoading = useCallback(() => {
     loadingTween.current?.progress(0.99).kill();
     setLoadingPercent(100);
     setIsLoading(false);
-  };
+  }, []);
+
+  useEffect(() => {
+    if (perfReady && disable3D) bypassLoading();
+  }, [perfReady, disable3D, bypassLoading]);
   const loadingPercentRef = useRef<{ value: number }>({ value: 0 });
   useEffect(() => {
+    if (skip) return;
     loadingTween.current = gsap.to(loadingPercentRef.current, {
       value: 100,
       duration: LOADING_TIME,
@@ -60,7 +78,10 @@ function Preloader({ children, disabled = false }: PreloaderProps) {
         setIsLoading(false);
       },
     });
-  }, []);
+    return () => {
+      loadingTween.current?.kill();
+    };
+  }, [skip]);
 
   return (
     <preloaderContext.Provider

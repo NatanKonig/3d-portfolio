@@ -26,12 +26,10 @@ const config = {
     "GitHub Actions",
   ],
   author: "Natan Konig",
+  // linha do hero; reutilizada no JSON-LD e no llms.txt
+  tagline: "Backend Developer & DevOps",
   email: "natan.camargo8@gmail.com",
   site: "https://natan.is-a.dev",
-
-  // for github stars button
-  githubUsername: "naresh-khatri",
-  githubRepo: "3d-portfolio",
 
   get ogImg() {
     return this.site + "/assets/seo/og-image.png";
