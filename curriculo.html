@@ -143,6 +143,7 @@
         }
 
         .experience-header {
+            break-after: avoid;
             display: grid;
             grid-template-columns: 2fr 1fr 1fr 1fr;
             align-items: baseline;
@@ -356,6 +357,7 @@
             <ul class="experience-list">
                 <li>Refatoração completa do módulo de RH, migrando toda a solução para <strong>Python 3.13</strong>, <strong>FastAPI</strong>, <strong>SQLAlchemy</strong>, <strong>Pydantic</strong>, <strong>PostgreSQL</strong> e <strong>MongoDB</strong>, substituindo o código legado em Python 2.7.</li>
                 <li>Atuação contínua no módulo <strong>Financeiro</strong>: desenvolvimento de novas funcionalidades, correções e refatoração de submódulos, além de otimização de queries visando máxima performance.</li>
+                <li>Projetei e desenvolvi um <strong>serviço dedicado</strong> para todo o ciclo de vida dos boletos, integrado à <strong>PlugBoleto</strong>: emissão, registro, baixa e confirmação de pagamento, para cerca de 3 mil boletos por mês.</li>
                 <li>Refatoração completa do login do sistema, criando um microsserviço de autenticação do zero com <strong>Redis</strong>.</li>
                 <li>Criação de microsserviço de notificações utilizando filas <strong>RabbitMQ</strong> e workers dedicados para consumo das filas.</li>
                 <li>Liderança de melhorias que resultaram em <strong>mais de 18x de aumento na performance</strong> da geração da folha de pagamento, por meio de otimização de queries, paralelismo e revisão de regras internas.</li>

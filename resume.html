@@ -143,6 +143,7 @@
         }
 
         .experience-header {
+            break-after: avoid;
             display: grid;
             grid-template-columns: 2fr 1fr 1fr 1fr;
             align-items: baseline;
@@ -356,6 +357,7 @@
             <ul class="experience-list">
                 <li>Full refactoring of the HR module, migrating the entire solution to <strong>Python 3.13</strong>, <strong>FastAPI</strong>, <strong>SQLAlchemy</strong>, <strong>Pydantic</strong>, <strong>PostgreSQL</strong> and <strong>MongoDB</strong>, replacing the legacy Python 2.7 code.</li>
                 <li>Ongoing work on the <strong>Finance</strong> module: developing new features, fixing bugs and refactoring submodules, as well as optimizing queries for maximum performance.</li>
+                <li>Designed and built a <strong>dedicated service</strong> covering the full lifecycle of boletos (Brazilian bank payment slips), integrated with <strong>PlugBoleto</strong>: issuing, registration, settlement and payment confirmation, for around 3,000 boletos per month.</li>
                 <li>Full refactoring of the system login, building an authentication microservice from scratch with <strong>Redis</strong>.</li>
                 <li>Built a notifications microservice using <strong>RabbitMQ</strong> queues and dedicated workers to consume them.</li>
                 <li>Led improvements that resulted in a <strong>more than 18x performance increase</strong> in payroll generation, through query optimization, parallelism and review of internal rules.</li>
