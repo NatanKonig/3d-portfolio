@@ -57,7 +57,7 @@ const Index: React.FC<IndexProps> = ({ setIsActive }) => {
         exit={{ opacity: 0 }}
         transition={{ delay: 0.5, duration: 0.4 }}
         onClick={(e) => e.stopPropagation()}
-        className="absolute bottom-0 right-0"
+        className="mt-6 flex justify-end sm:mt-0 sm:block sm:absolute sm:bottom-0 sm:right-0"
       >
         <MotionToggle />
       </motion.div>
