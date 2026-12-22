@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Resume - Natan Konig</title>
+    <link href="https://fonts.googleapis.com/css2?family=Spectral:wght@400;500;600&family=Nunito:wght@400;700&family=Montserrat:wght@400;500&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Spectral', serif;
+            background-color: #fff;
+            color: #000;
+            padding: 20px 1cm;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        /* Header */
+        .header {
+            text-align: center;
+            margin-bottom: 5px;
+        }
+
+        .name {
+            font-family: 'Spectral', serif;
+            font-size: 16pt;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        .subtitle {
+            font-family: 'Nunito', sans-serif;
+            font-size: 10pt;
+            color: #333;
+            margin-bottom: 8px;
+        }
+
+        .contact-info {
+            font-family: 'Spectral', serif;
+            font-size: 10pt;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 3px;
+        }
+
+        .contact-item {
+            display: inline-flex;
+            align-items: center;
+            gap: 3px;
+        }
+
+        .contact-item a {
+            color: #0066cc;
+            text-decoration: none;
+        }
+
+        .contact-item a:hover {
+            text-decoration: underline;
+        }
+
+        .separator {
+            color: #333;
+            margin: 0 2px;
+        }
+
+        .icon {
+            width: 12px;
+            height: 12px;
+            vertical-align: middle;
+        }
+
+        /* Skills Section */
+        .section {
+            margin-top: 8px;
+        }
+
+        .section-header {
+            display: flex;
+            align-items: baseline;
+            gap: 0;
+            margin-bottom: 8px;
+        }
+
+        .section-title {
+            font-family: 'Nunito', sans-serif;
+            font-size: 11pt;
+            font-weight: 700;
+            white-space: nowrap;
+        }
+
+        .section-line {
+            flex-grow: 1;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 11pt;
+            color: #000;
+            overflow: hidden;
+            white-space: nowrap;
+        }
+
+        .section-line::after {
+            content: '________________________________________________________________________________________________________________________________________________';
+            letter-spacing: -1px;
+        }
+
+        .skills-list {
+            font-family: 'Nunito', serif;
+            font-size: 9pt;
+            list-style-type: disc;
+            padding-left: 20px;
+            color: #000;
+        }
+
+        .skills-list li {
+            margin-bottom: 4px;
+            line-height: 1.4;
+        }
+
+        .skills-list li::marker {
+            color: #1155CC;
+        }
+
+        /* Objective Section */
+        .section-content {
+            font-family: 'Nunito', sans-serif;
+            font-size: 9pt;
+            font-style: italic;
+            line-height: 1.2;
+            text-align: justify;
+            text-indent: 20px;
+        }
+
+        /* Experience Section */
+        .experience-item {
+            margin-bottom: 16px;
+        }
+
+        .experience-header {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            align-items: baseline;
+            font-family: 'Nunito', sans-serif;
+            font-size: 10pt;
+            margin-bottom: 4px;
+        }
+
+        .experience-title {
+            font-weight: 700;
+        }
+
+        .experience-company {
+            font-weight: 700;
+            text-decoration: underline;
+            text-align: center;
+        }
+
+        .experience-company a {
+            color: #000;
+            font-weight: 700;
+            text-decoration: underline;
+        }
+
+        .experience-location {
+            font-style: italic;
+            font-weight: 400;
+            text-align: center;
+        }
+
+        .experience-date {
+            white-space: nowrap;
+            font-weight: 700;
+            text-align: right;
+        }
+
+        .experience-description {
+            font-family: 'Nunito', sans-serif;
+            font-size: 9pt;
+            font-style: italic;
+            line-height: 1.5;
+            text-align: justify;
+            text-indent: 20px;
+            margin-bottom: 8px;
+        }
+
+        .experience-description a {
+            color: #000;
+            text-decoration: underline;
+        }
+
+        .experience-list {
+            font-family: 'Nunito', sans-serif;
+            font-size: 9pt;
+            list-style-type: disc;
+            padding-left: 20px;
+            line-height: 1.2;
+            color: #000;
+        }
+
+        .experience-list li {
+            margin-bottom: 2px;
+        }
+
+        .experience-list li::marker {
+            color: #1155CC;
+        }
+
+        .divider {
+            border: none;
+            border-top: 1px solid #ccc;
+            margin: 12px 0;
+        }
+
+        /* Education Section */
+        .education-item {
+            display: grid;
+            grid-template-columns: 2fr 2fr 1fr;
+            align-items: baseline;
+            margin-bottom: 8px;
+            font-family: 'Nunito', sans-serif;
+            font-size: 10pt;
+            font-weight: 700;
+            padding-left: 2em;
+        }
+
+        .education-title {
+            text-align: left;
+            white-space: nowrap;
+        }
+
+        .education-institution {
+            text-align: center;
+            text-decoration: underline;
+            white-space: nowrap;
+        }
+
+        .education-date {
+            text-align: right;
+            white-space: nowrap;
+        }
+
+        /* Courses Section */
+        .courses-list {
+            font-family: 'Nunito', sans-serif;
+            font-size: 9pt;
+            list-style-type: disc;
+            padding-left: 20px;
+            line-height: 1.5;
+            color: #000;
+        }
+
+        .courses-list li {
+            margin-bottom: 4px;
+        }
+
+        .courses-list li::marker {
+            color: #1155CC;
+        }
+
+        .course-title {
+            font-weight: 700;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <h1 class="name">Natan Konig</h1>
+        <p class="subtitle">Software Engineer | Python, High-Performance APIs and Microservices</p>
+        <div class="contact-info">
+            <span class="contact-item">
+                <svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="#0077b5">
+                    <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/>
+                </svg>
+                <a href="https://www.linkedin.com/in/natan-konig/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+            </span>
+            <span class="separator">|</span>
+            <span class="contact-item">
+                <svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="#333">
+                    <path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/>
+                </svg>
+                +55 (48) 99119-3856
+            </span>
+            <span class="separator">|</span>
+            <span class="contact-item">
+                <svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="#333">
+                    <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 17.93c-3.95-.49-7-3.85-7-7.93 0-.62.08-1.21.21-1.79L9 15v1c0 1.1.9 2 2 2v1.93zm6.9-2.54c-.26-.81-1-1.39-1.9-1.39h-1v-3c0-.55-.45-1-1-1H8v-2h2c.55 0 1-.45 1-1V7h2c1.1 0 2-.9 2-2v-.41c2.93 1.19 5 4.06 5 7.41 0 2.08-.8 3.97-2.1 5.39z"/>
+                </svg>
+                <a href="https://natan.is-a.dev" target="_blank" rel="noopener noreferrer">Portfolio</a>
+            </span>
+            <span class="separator">|</span>
+            <span class="contact-item">
+                <svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="#ea4335">
+                    <path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/>
+                </svg>
+                natan.camargo8@gmail.com
+            </span>
+            <span class="separator">|</span>
+            <span class="contact-item">
+                <svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="#333">
+                    <path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/>
+                </svg>
+                <a href="https://github.com/natankonig" target="_blank" rel="noopener noreferrer">GitHub</a>
+            </span>
+        </div>
+    </header>
+
+    <!-- Skills Section -->
+    <section class="section">
+        <div class="section-header">
+            <span class="section-title">Skills</span>
+            <div class="section-line"></div>
+        </div>
+        <ul class="skills-list">
+            <li>Python (2.7–3.13) | FastAPI | Django | Java | Spring Boot | JavaScript | PostgreSQL | MySQL | MongoDB | Git | GitHub</li>
+            <li>RESTful APIs | GraphQL | RabbitMQ | Redis | SQLAlchemy | Pydantic | Postman | Unit Testing | Pytest | OOP | CI/CD | Docker | AWS (S3, EC2, RDS, EKS/Kubernetes) | Oracle Cloud | Deploy</li>
+            <li>Backend | Microservices | Open Source | AI-Assisted Development (Claude Code) | English - Studying every day | Portuguese - Native</li>
+        </ul>
+    </section>
+
+    <!-- Objective Section -->
+    <section class="section">
+        <div class="section-header">
+            <span class="section-title">Objective</span>
+            <div class="section-line"></div>
+        </div>
+        <p class="section-content">
+            To work as a <strong>software engineer</strong>, contributing to the building, optimization and maintenance of <strong>APIs</strong>, <strong>microservices</strong> and <strong>automations</strong>. I have a strong interest in <strong>architecture</strong>, <strong>performance</strong>, system <strong>refactoring</strong>, service integration and <strong>DevOps</strong> practices such as <strong>CI/CD</strong> and <strong>Docker</strong>. I am looking for a challenging environment that enables continuous technical growth and <strong>real impact</strong> on the product.
+        </p>
+    </section>
+
+    <!-- Experience and Projects Section -->
+    <section class="section">
+        <div class="section-header">
+            <span class="section-title">Experience and Projects</span>
+            <div class="section-line"></div>
+        </div>
+
+        <!-- Experience 1 - Koper -->
+        <div class="experience-item">
+            <div class="experience-header">
+                <span class="experience-title">Software Engineer</span>
+                <span class="experience-company"><a href="https://koper.com.br" target="_blank">Koper</a></span>
+                <span class="experience-location">On-site</span>
+                <span class="experience-date">06/2025 - Present</span>
+            </div>
+            <p class="experience-description">
+                I work on the development, maintenance and modernization of the company's internal platform, working with <strong>APIs</strong>, <strong>microservices</strong> and critical systems, focusing on the <strong>Human Resources</strong>, <strong>Finance</strong>, <strong>System Administration</strong> and <strong>Permissions</strong> modules.
+            </p>
+            <ul class="experience-list">
+                <li>Full refactoring of the HR module, migrating the entire solution to <strong>Python 3.13</strong>, <strong>FastAPI</strong>, <strong>SQLAlchemy</strong>, <strong>Pydantic</strong>, <strong>PostgreSQL</strong> and <strong>MongoDB</strong>, replacing the legacy Python 2.7 code.</li>
+                <li>Ongoing work on the <strong>Finance</strong> module: developing new features, fixing bugs and refactoring submodules, as well as optimizing queries for maximum performance.</li>
+                <li>Full refactoring of the system login, building an authentication microservice from scratch with <strong>Redis</strong>.</li>
+                <li>Built a notifications microservice using <strong>RabbitMQ</strong> queues and dedicated workers to consume them.</li>
+                <li>Led improvements that resulted in a <strong>more than 18x performance increase</strong> in payroll generation, through query optimization, parallelism and review of internal rules.</li>
+                <li>Development and maintenance of <strong>REST</strong> and <strong>GraphQL APIs</strong>, integration with external services and <strong>AWS</strong> infrastructure (S3, EC2, RDS, EKS/Kubernetes).</li>
+                <li>Developed features for the mobile app with <strong>Flutter</strong> and <strong>Dart</strong>, using AI agents in the process.</li>
+                <li>Use of AI tools such as <strong>Claude Code</strong> to increase delivery productivity, while keeping human review and project standards.</li>
+            </ul>
+        </div>
+
+        <hr class="divider">
+
+         <!-- Experience 2 - Eusably -->
+        <div class="experience-item">
+            <div class="experience-header">
+                <span class="experience-title">Software Engineer</span>
+                <span class="experience-company"><a href="https://eusably.com" target="_blank">Eusably</a></span>
+                <span class="experience-location">Hybrid</span>
+                <span class="experience-date">08/2023 - 03/2025</span>
+            </div>
+            <p class="experience-description">
+                <a href="https://eusably.com" target="_blank">Eusably</a> was an Undergraduate Research project in which I worked as a research fellow, contributing to the development of <strong>backend</strong> solutions using <strong>Java</strong>. My main responsibilities included building and maintaining <strong>RESTful APIs</strong>, ensuring efficient and reliable performance. In addition, I worked directly with <strong>Google Analytics 4</strong> (GA4), developing solutions to <strong>extract and manipulate data</strong> with Java, helping generate strategic insights.
+            </p>
+            <ul class="experience-list">
+                <li>Developed and maintained backend solutions using the <strong>JAX-RS</strong> framework, ensuring API efficiency and scalability.</li>
+                <li>Collaborated in a version-controlled environment with Git and GitHub, keeping an organized workflow and ensuring code integrity across the team.</li>
+                <li>Worked with MySQL for database modeling, querying and maintenance, ensuring data consistency and performance.</li>
+            </ul>
+        </div>
+
+        <hr class="divider">
+
+        <!-- Experience 3 - TEMM CODE -->
+        <div class="experience-item">
+            <div class="experience-header">
+                <span class="experience-title">Software Engineer</span>
+                <span class="experience-company"><a href="#" target="_blank">TEMM CODE</a></span>
+                <span class="experience-location">Remote</span>
+                <span class="experience-date">03/2024 - 05/2025</span>
+            </div>
+            <p class="experience-description">
+                Worked on the development and maintenance of the backend of Diamond Learning's learning platform, using <strong>Java</strong> and <strong>Spring Boot</strong> to build scalable and secure <strong>RESTful APIs</strong>. Worked with a <strong>microservices</strong> architecture, ensuring high performance and availability of the applications.
+            </p>
+            <ul class="experience-list">
+                <li>Applied principles such as <strong>SOLID</strong> and <strong>Design Patterns</strong> to write clean, sustainable and easily maintainable code.</li>
+                <li>Developed unit and integration tests with <strong>JUnit</strong> and <strong>Mockito</strong>, increasing system reliability and reducing production failures.</li>
+                <li>Actively took part in agile ceremonies, including dailies and sprint planning, collaborating with the team to solve technical challenges, propose improvements and ensure the platform's continuous evolution.</li>
+            </ul>
+        </div>
+
+        <hr class="divider">
+
+        <!-- Experience 4 - GaropaBus -->
+        <div class="experience-item">
+            <div class="experience-header">
+                <span class="experience-title">Fullstack Developer</span>
+                <span class="experience-company"><a href="#" target="_blank">GaropaBus</a></span>
+                <span class="experience-location">Hybrid</span>
+                <span class="experience-date">01/2024 - 02/2025</span>
+            </div>
+            <p class="experience-description">
+                GaropaBus was my final project for the IT Technical Program at the Federal Institute of Santa Catarina (IFSC), aimed at helping the city's population by providing accessible information about public transportation. The project had 6 members, and I acted as project manager, assigning tasks to the other members and ensuring deliveries stayed on track. I also worked as a fullstack developer, focusing mainly on <strong>backend</strong> and <strong>DevOps</strong>.
+            </p>
+            <ul class="experience-list">
+                <li>Developed backend APIs using <strong>Python</strong> with the <strong>Django</strong> framework, implementing scalable, high-performance solutions to meet the project's needs.</li>
+                <li>Set up the entire <strong>CI/CD</strong> environment using <strong>GitHub Actions</strong> and <strong>Docker</strong>, reducing update delivery time to under 1 minute after a commit, in both production and development.</li>
+                <li>Modeled the <strong>PostgreSQL</strong> database, actively taking part in creating and optimizing the schema, ensuring data organization and integrity.</li>
+                <li>Used modern tools such as <strong>Git</strong> and <strong>GitHub</strong> for version control and team collaboration, ensuring an organized and efficient workflow.</li>
+            </ul>
+        </div>
+    </section>
+
+    <!-- Education Section -->
+    <section class="section">
+        <div class="section-header">
+            <span class="section-title">Education</span>
+            <div class="section-line"></div>
+        </div>
+
+        <div class="education-item">
+            <span class="education-title">Bachelor of Computer Science</span>
+            <span class="education-institution">University of Southern Santa Catarina</span>
+            <span class="education-date">2025 - 2028</span>
+        </div>
+
+        <div class="education-item">
+            <span class="education-title">IT Technician</span>
+            <span class="education-institution">Federal Institute of Santa Catarina</span>
+            <span class="education-date">2022 - 2024</span>
+        </div>
+    </section>
+
+    <!-- Courses Section -->
+    <section class="section">
+        <div class="section-header">
+            <span class="section-title">Courses</span>
+            <div class="section-line"></div>
+        </div>
+        <ul class="courses-list">
+            <li><span class="course-title">Complete Java: Object-Oriented Programming + Projects:</span> Mastered Object-Oriented Programming with Java, from basic to advanced, focusing on practice, real projects and industry tools.</li>
+            <li><span class="course-title">Python - Curso em Vídeo:</span> Mastered Python fundamentals, including programming logic, data manipulation and development of hands-on projects.</li>
+        </ul>
+    </section>
+</body>
+</html>
